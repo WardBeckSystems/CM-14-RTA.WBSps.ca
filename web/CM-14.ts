@@ -79,8 +79,8 @@ function glass(octave: boolean, top: number): string {
     const x = X0 + i * bw;
     g += `<rect class="rta-bar" data-b="${i}" x="${(x + bw * 0.12).toFixed(1)}" width="${(bw * 0.76).toFixed(1)}" y="${Y1}" height="0"/>`
       + `<rect class="rta-pk" data-p="${i}" x="${(x + bw * 0.12).toFixed(1)}" width="${(bw * 0.76).toFixed(1)}" y="${Y1}" height="1.2" style="display:none"/>`;
-    // every third-octave legend would crowd: the octaves' (and 20 k) only
-    if (octave || i % 3 === 2 || i === n - 1) g += `<text class="rta-hz" x="${(x + bw / 2).toFixed(1)}" y="${VH - 5}">${s}</text>`;
+    // every third-octave legend would crowd: the octaves' only
+    if (octave || i % 3 === 2) g += `<text class="rta-hz" x="${(x + bw / 2).toFixed(1)}" y="${VH - 5}">${s}</text>`;
   });
   return `<svg class="rta-glass" data-top="${top}" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${n} bands, ${top} to ${top - SPAN} dBFS">${g}</svg>`;
 }
