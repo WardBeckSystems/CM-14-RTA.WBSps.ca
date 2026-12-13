@@ -1,0 +1,9 @@
+{
+  "views": [
+    {"view": "scanalyzers", "minModules": 2, "models": ["CM-14"]}
+  ],
+  "rust": {"crates": ["wbs-rta"]},
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}

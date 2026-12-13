@@ -1,0 +1,9 @@
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/* CM-14 (CM-14.ts): the bars on clear glass, white ink, the peaks red (memory screens-clear-glass: user, 2026-12-08:
+   "clear translucent on the module", "the dots should be white"), the same in every theme */
+.rta-glass { display: block; width: 100%; height: auto; border-radius: 3px; background: rgba(255, 255, 255, 0.04); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.rta-glass .rta-grid { stroke: rgba(255, 255, 255, 0.2); stroke-width: 0.5; }
+.rta-glass .rta-db { fill: rgba(255, 255, 255, 0.75); font: 700 7px 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; }
+.rta-glass .rta-hz { fill: rgba(255, 255, 255, 0.85); font: 700 7px 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; }
+.rta-glass .rta-bar { fill: rgba(255, 255, 255, 0.82); }
+.rta-glass .rta-pk { fill: #ff4834; }

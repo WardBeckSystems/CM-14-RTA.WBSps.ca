@@ -1,0 +1,23 @@
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
+# The CM-14 Real-time Analyser's DSP: 31 third-octave or 10 octave bands (6-pole Butterworth band passes, IEC 61260
+# style), FAST / SLOW / INF averaging, peak hold, A / C / Z weighting, with the insert's JSON settings. Its own
+# workspace: the Ward-Beck Plugin-Core inserts (wbs-inserts) take it by git URL (WBSps.ca/.cargo/config.toml points it
+# at the Tap's clone) and the Audio Tap runs it as a rack module. The sections come from Plugin-Core's filter-design.
+#   cargo test     (in this folder)
+[package]
+name = "wbs-rta"
+version = "26.12.13"
+edition = "2021"
+license = "Apache-2.0"
+description = "Ward-Beck CM-14 Real-time Analyser: 31 third-octave / 10 octave bands, FAST / SLOW / INF, peak hold, A / C / Z"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = "1"
+wbs-filter-design = { git = "https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core" }
+
+[dev-dependencies]
+# the tests' periodic pink noise (an inverse FFT)
+rustfft = "6.4"
