@@ -26,11 +26,11 @@ node tools/module-test.mjs RTA.WBSps.ca
 ```
 
 It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM opened headless on ANALYZERS ▸
-SCANALYZERS (the CM-14s in rack 3), and `/api/racks` when the Tap answers.
+SCANALYZERS (the CM-14s in bucket 3), and `/api/racks` when the Tap answers.
 
 ## By hand
 
-Start the Audio Tap and open the XTM, ANALYZERS ▸ SCANALYZERS, rack 3.
+Start the Audio Tap and open the XTM, ANALYZERS ▸ SCANALYZERS, bucket 3.
 
 1. On a CM-14 pick a flow on the RECEIVER; play pink noise from the Generators into it: the bars sit level (SLOW).
 2. FAST: they dance; INF: they settle more each second; RESET starts INF again.

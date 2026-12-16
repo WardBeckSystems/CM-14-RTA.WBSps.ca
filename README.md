@@ -6,7 +6,7 @@ earpiece, matches two feeds (one CM-14 on each). CM = Code Module, software only
 
 From the DSP Modules Audit of 2026-12-13 (2026|59), item 2.13
 ([XTM.WBSps.ca#136](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/136)); it stands in the XTM's SCANALYZERS
-view, rack 3 (ANALYZERS ▸ SCANALYZERS), beside the CM-15 Transfer Function Analyser.
+view, bucket 3 (ANALYZERS ▸ SCANALYZERS), beside the CM-15 Transfer Function Analyser.
 
 ## Controls
 
@@ -36,7 +36,7 @@ Meters: `bands` and `peaks` (dB, a full-scale sine reads 0 dBFS; null where a ba
 ## Layout
 
 - `rust/`: the DSP, crate `wbs-rta` (its own workspace). Ward-Beck-Plugin-Core's inserts take it by git URL as the
-  insert `CM-14`; the Audio Tap runs it in its racks (`/api/racks`, ids `CM-14`, `CM-14.2`) on the flow its RECEIVER
+  insert `CM-14`; the Audio Tap runs it in its buckets (`/api/racks`, ids `CM-14`, `CM-14.2`) on the flow its RECEIVER
   picks; the audio passes through (`<source>.Analyzed`).
 - `web/CM-14.ts`, `web/rta.css`: the face, for the XTM's SCANALYZERS view (`src/views/scanalyzers-view.ts` in the XTM).
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
