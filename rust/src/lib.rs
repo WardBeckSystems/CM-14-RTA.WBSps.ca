@@ -29,7 +29,7 @@ use wbs_filter_design::biquad::{Cascade, Coef};
 
 /// The most channels analysed. Why: 31 bands × 3 sections per channel; 8 covers 7.1, and more would cost the Tap.
 pub const MAX_CH: usize = 8;
-/// The ranges of the controls. Why: `set` checks each against them, and the face draws them.
+/// The range of TOP, dBFS. Why: `set` checks it, and the face draws it.
 pub const TOP_DB: (f32, f32) = (-60.0, 0.0);
 /// The block of the averages, s, and the INF step, in blocks. Why: 10 ms resolves FAST's 125 ms; INF keeps 100 ms
 /// steps (3000 in 5 minutes).

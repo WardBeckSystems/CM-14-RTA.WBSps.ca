@@ -2,7 +2,11 @@
 
 A real-time analyser for the Ward-Beck XTM and the Ward-Beck Audio Tap: the level of any flow in **31 third-octave**
 (20 Hz … 20 kHz) or **10 octave** bands (31.5 Hz … 16 kHz). On a broadcast job it rings out a PA zone, checks an IFB
-earpiece, matches two feeds (one CM-14 on each). CM = Code Module, software only.
+earpiece, matches two feeds (one CM-14 on each). The audio passes through unchanged. CM = Code Module, software only.
+
+To use it, pick the source at RECEIVER and read the bars: the red marks are the held peaks, and the screen shows the whole
+level. To use the analyser in a program of your own, take the crate `wbs-rta`: it needs no host and no Tap
+([the example](rust/examples/use_it.rs)).
 
 From the DSP Modules Audit of 2026-12-13 (2026|59), item 2.13
 ([XTM.WBSps.ca#136](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/136)); it stands in the XTM's SCANALYZERS
@@ -12,6 +16,7 @@ view, bucket 3 (ANALYZERS ▸ SCANALYZERS), beside the CM-15 Transfer Function A
 
 | Control          | Range              | What it does |
 |------------------|--------------------|--------------|
+| RECEIVER         | any flow of the Tap| the source; the bottom screw opens it |
 | RUN              | on / off           | off: the bars freeze |
 | OCT              | on / off           | octave bands in place of third octaves |
 | FAST / SLOW / INF| one of three       | 125 ms · 1 s (longer for the narrow low bands: each band averages at least 100 / its bandwidth seconds, so every band is as steady on noise) · the plain mean since RESET, at most the last 5 minutes |
