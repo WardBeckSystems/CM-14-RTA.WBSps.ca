@@ -3,7 +3,7 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **CM-14 Real-time Analyser** | LEVEL IN 31 OR 10 BANDS | [#scanalyzers-3](https://xtm.wbsps.ca/#scanalyzers-3) | new module | [wbs-rta](https://github.com/WardBeckSystems/RTA.WBSps.ca/tree/main/rust/src) |
+| **CM-14 Real-time Analyser** | LEVEL IN 31 OR 10 BANDS | [#scanalyzers-3](https://xtm.wbsps.ca/#scanalyzers-3) | new module | [wbs-rta](https://github.com/WardBeckSystems/CM-14-RTA.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 A real-time analyser for the Ward-Beck XTM and the Ward-Beck Audio Tap: the level of any flow in **31 third-octave**
@@ -154,7 +154,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-rta`](https://github.com/WardBeckSystems/RTA.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-rta`](https://github.com/WardBeckSystems/CM-14-RTA.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -194,7 +194,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-rta = { git = "https://github.com/WardBeckSystems/RTA.WBSps.ca" }
+wbs-rta = { git = "https://github.com/WardBeckSystems/CM-14-RTA.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
