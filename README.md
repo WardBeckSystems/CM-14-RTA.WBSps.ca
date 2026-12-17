@@ -76,7 +76,7 @@ Meters: `bands` and `peaks` (dB, a full-scale sine reads 0 dBFS; null where a ba
 | CM-14 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | CM-14 | out | `wbs-rack-cm-14`, named `<source>.Analyzed` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/cm-14/avg` is `GetRacksCm14Avg` and `SetRacksCm14Avg`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/cm-14/avg` is `GetRacksCm14Avg` and `SetRacksCm14Avg`; by OSC, the address `/racks/cm-14/avg`.
 <!-- /made:io -->
 
 ## API
