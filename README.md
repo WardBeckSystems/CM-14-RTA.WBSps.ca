@@ -1,5 +1,11 @@
 # CM-14 Real-time Analyser
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **CM-14 Real-time Analyser** | LEVEL IN 31 OR 10 BANDS | [#scanalyzers-3](https://xtm.wbsps.ca/#scanalyzers-3) | new module | [wbs-rta](https://github.com/WardBeckSystems/RTA.WBSps.ca/tree/main/rust/src) |
+<!-- /made:top -->
+
 A real-time analyser for the Ward-Beck XTM and the Ward-Beck Audio Tap: the level of any flow in **31 third-octave**
 (20 Hz … 20 kHz) or **10 octave** bands (31.5 Hz … 16 kHz). On a broadcast job it rings out a PA zone, checks an IFB
 earpiece, matches two feeds (one CM-14 on each). The audio passes through unchanged. CM = Code Module, software only.
@@ -11,6 +17,40 @@ level. To use the analyser in a program of your own, take the crate `wbs-rta`: i
 From the DSP Modules Audit of 2026-12-13 (2026|59), item 2.13
 ([XTM.WBSps.ca#136](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/136)); it stands in the XTM's SCANALYZERS
 view, bucket 3 (ANALYZERS ▸ SCANALYZERS), beside the CM-15 Transfer Function Analyser.
+
+## Front
+
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the CM-14 Real-time Analyser" height="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The whole bucket: SCANALYZERS in the XTM" width="100%">
+<!-- /made:bucket -->
+
+## Its board
+
+<!-- made:board -->
+Hold the model number CM-14 for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
+
+## How to use
+
+<!-- made:use -->
+Open the XTM at [#scanalyzers-3](https://xtm.wbsps.ca/#scanalyzers-3). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. PUSH FAST, SLOW or INF for the average.
+4. PUSH OCT for ten wide bands.
+5. TURN TOP until the bars fit.
+6. PUSH RESET to start the peaks again.
+7. WATCH the bars. The red marks are peaks.
+<!-- /made:use -->
 
 ## Controls
 
@@ -27,6 +67,188 @@ view, bucket 3 (ANALYZERS ▸ SCANALYZERS), beside the CM-15 Transfer Function A
 
 Meters: `bands` and `peaks` (dB, a full-scale sine reads 0 dBFS; null where a band does not fit under Nyquist),
 `overall_db` (the bands' power summed), `n`, `inf_s`.
+
+## Ins and outs
+
+<!-- made:io -->
+| Module |  | Flow | Channels | Rate |
+|---|---|---|---|---|
+| CM-14 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| CM-14 | out | `wbs-rack-cm-14`, named `<source>.Analyzed` | as the input | as the input |
+
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/cm-14/avg` is `GetRacksCm14Avg` and `SetRacksCm14Avg`.
+<!-- /made:io -->
+
+## API
+
+<!-- made:api -->
+The Tap answers on `http://localhost:8467`. A second copy has the id `CM-14.2`, and so on.
+
+**`GET /api/racks`** gives each insert that runs: `{ "modules": […], "racks": { "<id>": { … } }, "max_channels": 64 }`. One entry of `racks`:
+
+```json
+{
+  "id": "CM-14",
+  "module": "CM-14",
+  "on": true,
+  "source": "wbs-flow-ref-tone",
+  "source_label": "Ward-Beck POD-33 Precision Tone Flow (Float32 5.1)",
+  "keyed": false,
+  "key": "",
+  "key_label": "",
+  "key_dbfs": [],
+  "key_db": 0,
+  "channels": 6,
+  "rate": 48000,
+  "settings": {
+    "insert": true,
+    "octave": false,
+    "avg": 1,
+    "weight": 0,
+    "peak": true,
+    "top_db": 0,
+    "reset": false,
+    "pre_gain_db": 0,
+    "…": "3 more keys"
+  },
+  "…": "7 more keys",
+  "in_dbfs": ["…"],
+  "out_dbfs": ["…"]
+}
+```
+
+**`POST /api/racks`** changes one module. The answer is its entry of `racks`.
+
+```sh
+curl -s localhost:8467/api/racks -d '{"id":"CM-14","source":"wbs-flow-ref-tone"}'   # the source
+curl -s localhost:8467/api/racks -d '{"id":"CM-14","settings":{"avg":1}}'
+curl -s localhost:8467/api/racks -d '{"id":"CM-14","on":false}'   # out: straight through
+```
+<!-- /made:api -->
+
+## Parameters
+
+<!-- made:params -->
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/cm-14/on` | CM-14 · IN | bool | true, false | – | – | get, set |
+| `racks/cm-14/insert` | CM-14 · INSERT | bool | true, false | – | – | get, set |
+| `racks/cm-14/octave` | CM-14 · OCT | bool | true, false | – | – | get, set |
+| `racks/cm-14/avg` | CM-14 · AVG (0 FAST, 1 SLOW, 2 INF) | number | 0 … 2 | – | 1 | get, set |
+| `racks/cm-14/weight` | CM-14 · WEIGHT (0 Z, 1 A, 2 C) | number | 0 … 2 | – | 1 | get, set |
+| `racks/cm-14/peak` | CM-14 · PEAK | bool | true, false | – | – | get, set |
+| `racks/cm-14/top_db` | CM-14 · TOP | number | −60 … 0 | dBFS | 1 | get, set |
+| `racks/cm-14/reset` | CM-14 · RESET | action | – | – | – | fire |
+| `racks/cm-14/pre_gain_db` | CM-14 · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/cm-14/pre_drive` | CM-14 · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/cm-14/out_drive` | CM-14 · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/cm-14/out_db` | CM-14 · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+The same names, without `racks/<id>/`, are the keys of `settings` in `POST /api/racks` (`on` is beside them). A range that is not here is not stated by the registry; the DSP refuses a value that is out of its range and says why.
+
+All of them, with their values now: `GET /api/params`.
+<!-- /made:params -->
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### DSP and engine
+
+Crate [`wbs-rta`](https://github.com/WardBeckSystems/RTA.WBSps.ca/tree/main/rust/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `const MAX_CH: usize = 8` | The most channels analysed. |
+| `const TOP_DB: (f32, f32) = (-60.0, 0.0)` | The range of TOP, dBFS. |
+| `fn centres(octave: bool) -> Vec<f64>` | Gives the centres of the bands: exact base-2, 1 kHz × 2^(n/3), n = −17 … 13 (19.7 Hz … 20.2 kHz), or octaves 1 kHz × 2^n, n = −5 … 4 (31.25 Hz … 16 kHz). |
+| `fn a_weight(f: f64) -> f64` | The A weighting at `f`, dB (IEC 61672-1). |
+| `fn c_weight(f: f64) -> f64` | The C weighting at `f`, dB (IEC 61672-1). |
+| `fn band_pass(lo: f64, hi: f64, rate: f64) -> [Coef; 3]` | Gives the three sections of a 6-pole Butterworth band pass from `lo` to `hi` Hz at `rate`: the analogue low pass prototype's poles moved to the band (s → (s² + … |
+| `struct CM14` | The CM-14 Real-time Analyser: RUN, OCT, AVG (FAST / SLOW / INF), WEIGHT (Z / A / C), PEAK, TOP, RESET. |
+| `fn new() -> CM14` (`CM14`) | Running, third octaves, SLOW, Z, PEAK on, TOP 0 dBFS. |
+| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`CM14`) | Analyses `chans` (planar); the audio is not changed. |
+| `fn levels(&self) -> &[f64]` (`CM14`) | The level of each band now, dB (weighted, the average picked). |
+| `fn settings(&self) -> Value` (`CM14`) | The controls as JSON. |
+| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`CM14`) | Changes the controls named in `c`, each checked; nothing changes when one is wrong. |
+| `fn meters(&self) -> Value` (`CM14`) | The meters: RUN lamp, the band levels (dB, 0.1) and peaks, the overall level (the bands' power summed), the band centres (Hz) and which fit under Nyquist … |
+
+Insert id: `CM-14`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `bands`, `peaks`, `overall_db`, `n`, `inf_s`.
+
+### Face
+
+| Export | File | What it is |
+|---|---|---|
+| `cm14(id, rackBreak)` | [web/CM-14.ts](web/CM-14.ts) | Makes a CM-14 face with id `id`. |
+
+The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `octave`, `avg`, `weight`, `peak`, `reset`, `top_db`, `insert`.
+
+`data-*` handles (the code looks for them): `data-b`, `data-p`, `data-top`.
+
+`data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-ir-cols`, `data-ir-screen`.
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+In `Cargo.toml`:
+
+```toml
+[dependencies]
+wbs-rta = { git = "https://github.com/WardBeckSystems/RTA.WBSps.ca" }
+```
+
+The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
+
+```rust
+//! Reads a 1 kHz tone at −20 dBFS with the CM-14, in third octaves. Run: cargo run --example use_it
+use serde_json::json;
+use wbs_rta::{centres, CM14};
+
+fn main() {
+    let mut rta = CM14::new();
+    rta.set(json!({"avg": 0}).as_object().unwrap()).unwrap(); // 0 = FAST
+    let mut tone: Vec<f32> = (0..48_000).map(|i| 0.1 * (i as f32 * 1000.0 * std::f32::consts::TAU / 48_000.0).sin()).collect();
+    rta.process(48_000, &mut [&mut tone[..]]); // one slice for each channel; the audio is not changed
+    let (band, db) = rta.levels().iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap();
+    println!("loudest band: {:.0} Hz, {db:.1} dBFS", centres(false)[band]);
+    assert!((db + 20.0).abs() < 0.3);
+}
+```
+
+Build and test:
+
+```sh
+cargo test --manifest-path rust/Cargo.toml
+cargo run --manifest-path rust/Cargo.toml --example use_it
+
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
+## Reuse it
+
+<!-- made:reuse -->
+- **As a crate**: `wbs-rta` depends on no host. Add the Cargo line above to any Rust program.
+- **As an insert**: `CM-14` is an id of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). The Audio Tap runs it on any flow (`/api/racks`), and the same DSP runs in a browser as WebAssembly ([`web-dsp`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/web-dsp)).
+- **As a face**: the XTM mounts this repo as `RTA.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/scanalyzers-view.ts`):
+
+  ```ts
+  import { cm14 } from '../../RTA.WBSps.ca/web/CM-14';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
+
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs RTA.WBSps.ca
+```
+<!-- /made:test -->
 
 ## How it works
 
