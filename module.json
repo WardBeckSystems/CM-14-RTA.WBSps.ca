@@ -11,8 +11,8 @@
       "engine": { "plugin": "racks", "device": "CM-14.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the source at RECEIVER.",
+        "PUSH the bottom screw. PICK the source.",
+        "PUSH the screw again to close it.",
         "PUSH FAST, SLOW or INF for the average.",
         "PUSH OCT for ten wide bands.",
         "TURN TOP until the bars fit.",
