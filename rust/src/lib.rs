@@ -18,7 +18,7 @@
 //! 2. Each band's power is calibrated to its ideal band: the bilinear transform narrows the top bands, so each band's
 //!    noise bandwidth is measured at design and its power scaled to the analogue band's. Pink noise reads flat.
 //! 3. Every 10 millisecond block: FAST (125 milliseconds) and SLOW (1 second) exponential averages; every 100
-//!    milliseconds the block goes into INF (infinite averaging), the plain mean of everything since RESET, capped at the
+//!    milliseconds the block goes into `INF` (infinite averaging), the plain mean of everything since RESET, capped at the
 //!    last 5 minutes (memory `five-minute-history`: "nothing should be older than 5 minutes").
 //! 4. The level shown: dBFS (decibels relative to full scale: a full-scale sine reads 0), plus the A or C weighting at
 //!    the band's centre (Z: none).
@@ -35,11 +35,11 @@ use wbs_filter_design::biquad::{Cascade, Coef};
 pub const MAXIMUM_CHANNELS: usize = 8;
 /// The range of TOP, decibels relative to full scale. Why: `set` checks it, and the face draws it.
 pub const TOP_RANGE_DECIBELS: (f32, f32) = (-60.0, 0.0);
-/// The block of the averages, seconds, and the INF step, in blocks. Why: 10 milliseconds resolves FAST's 125
-/// milliseconds; INF keeps 100 millisecond steps (3000 in 5 minutes).
+/// The block of the averages, seconds, and the `INF` step, in blocks. Why: 10 milliseconds resolves FAST's 125
+/// milliseconds; `INF` keeps 100 millisecond steps (3000 in 5 minutes).
 const BLOCK_SECONDS: f64 = 0.01;
 const INFINITE_STEP_BLOCKS: usize = 10;
-/// INF and PEAK never hold more than 5 minutes (in 100 millisecond steps / 10 millisecond blocks).
+/// `INF` and PEAK never hold more than 5 minutes (in 100 millisecond steps / 10 millisecond blocks).
 const INFINITE_MOST_STEPS: usize = 3000;
 const PEAK_HOLD_BLOCKS: u64 = 30_000;
 /// The time constants of FAST and SLOW, seconds (IEC 61672), and SLOW's confidence: each band averages at least
@@ -177,11 +177,11 @@ struct Band {
     fits: bool,
 }
 
-/// The CM-14 Real-time Analyser: RUN, `OCT`, `AVG` (FAST / SLOW / INF), WEIGHT (Z / A / C), PEAK, TOP, RESET.
+/// The CM-14 Real-time Analyser: RUN, `OCT`, `AVG` (FAST / SLOW / `INF`), WEIGHT (Z / A / C), PEAK, TOP, RESET.
 pub struct CM14 {
     run: bool,
     octave: bool,
-    /// 0 FAST, 1 SLOW, 2 INF; the setting `avg`
+    /// 0 FAST, 1 SLOW, 2 `INF`; the setting `avg`
     average: u8,
     /// 0 Z, 1 A, 2 C
     weight: u8,
@@ -287,7 +287,7 @@ impl CM14 {
         self.levels = vec![FLOOR_DECIBELS; band_count];
     }
 
-    /// Clears INF and the peaks. Why: RESET, and a new setting that changes what the bands mean.
+    /// Clears `INF` and the peaks. Why: RESET, and a new setting that changes what the bands mean.
     fn reset(&mut self) {
         self.infinite_steps.clear();
         self.infinite_sum.iter_mut().for_each(|sum| *sum = 0.0);
@@ -306,7 +306,7 @@ impl CM14 {
         }
     }
 
-    /// Ends a 10 millisecond block: FAST, SLOW, every tenth block INF, then the levels shown and the peaks.
+    /// Ends a 10 millisecond block: FAST, SLOW, every tenth block `INF`, then the levels shown and the peaks.
     fn block(&mut self) {
         let band_count = self.bands.len();
         let power_scale = 1.0 / (self.block_frames.max(1) * self.channel_count) as f64;
@@ -333,7 +333,7 @@ impl CM14 {
         self.update_levels();
     }
 
-    /// Puts one 100 millisecond step into INF, dropping what is older than 5 minutes. Why: INF is capped
+    /// Puts one 100 millisecond step into `INF`, dropping what is older than 5 minutes. Why: `INF` is capped
     /// (five-minute-history).
     fn push_infinite_step(&mut self, step: Vec<f64>) {
         if self.infinite_steps.len() == INFINITE_MOST_STEPS {
@@ -416,7 +416,7 @@ impl CM14 {
     }
 
     /// Changes the controls named in `controls`, each checked; nothing changes when one is wrong. RESET (any value)
-    /// clears INF and the peaks. Why: the insert grammar.
+    /// clears `INF` and the peaks. Why: the insert grammar.
     pub fn set(&mut self, controls: &Map<String, Value>) -> Result<(), String> {
         let mut staged = (self.run, self.octave, self.average, self.weight, self.peak, self.top_decibels);
         let mut reset = false;
@@ -590,7 +590,7 @@ mod tests {
         assert!(within >= 18, "{within} of 20 within ± 1 dB");
     }
 
-    /// The filters themselves: a periodic pink noise, averaged (INF) over exactly its 10 second period, reads flat
+    /// The filters themselves: a periodic pink noise, averaged (`INF`) over exactly its 10 second period, reads flat
     /// ± 0.1 decibels in third octaves and in octaves.
     #[test]
     fn periodic_pink_reads_flat_within_one_tenth_decibel() {
@@ -652,7 +652,7 @@ mod tests {
         }
     }
 
-    /// INF keeps at most 5 minutes (3000 steps of 100 milliseconds), and RESET clears it and the peaks.
+    /// `INF` keeps at most 5 minutes (3000 steps of 100 milliseconds), and RESET clears it and the peaks.
     #[test]
     fn infinite_average_holds_five_minutes_at_most_and_reset_clears() {
         let mut analyser = with(json!({"avg": 2}));
