@@ -158,19 +158,19 @@ Crate [`wbs-rta`](https://github.com/WardBeckSystems/CM-14-RTA.WBSps.ca/tree/mai
 
 | Public item | What it does |
 |---|---|
-| `const MAX_CH: usize = 8` | The most channels analysed. |
-| `const TOP_DB: (f32, f32) = (-60.0, 0.0)` | The range of TOP, dBFS. |
-| `fn centres(octave: bool) -> Vec<f64>` | Gives the centres of the bands: exact base-2, 1 kHz × 2^(n/3), n = −17 … 13 (19.7 Hz … 20.2 kHz), or octaves 1 kHz × 2^n, n = −5 … 4 (31.25 Hz … 16 kHz). |
-| `fn a_weight(f: f64) -> f64` | The A weighting at `f`, dB (IEC 61672-1). |
-| `fn c_weight(f: f64) -> f64` | The C weighting at `f`, dB (IEC 61672-1). |
-| `fn band_pass(lo: f64, hi: f64, rate: f64) -> [Coef; 3]` | Gives the three sections of a 6-pole Butterworth band pass from `lo` to `hi` Hz at `rate`: the analogue low pass prototype's poles moved to the band (s → (s² + … |
-| `struct CM14` | The CM-14 Real-time Analyser: RUN, OCT, AVG (FAST / SLOW / INF), WEIGHT (Z / A / C), PEAK, TOP, RESET. |
-| `fn new() -> CM14` (`CM14`) | Running, third octaves, SLOW, Z, PEAK on, TOP 0 dBFS. |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`CM14`) | Analyses `chans` (planar); the audio is not changed. |
-| `fn levels(&self) -> &[f64]` (`CM14`) | The level of each band now, dB (weighted, the average picked). |
-| `fn settings(&self) -> Value` (`CM14`) | The controls as JSON. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`CM14`) | Changes the controls named in `c`, each checked; nothing changes when one is wrong. |
-| `fn meters(&self) -> Value` (`CM14`) | The meters: RUN lamp, the band levels (dB, 0.1) and peaks, the overall level (the bands' power summed), the band centres (Hz) and which fit under Nyquist … |
+| `const MAXIMUM_CHANNELS: usize = 8` | The most channels analysed. |
+| `const TOP_RANGE_DECIBELS: (f32, f32) = (-60.0, 0.0)` | The range of TOP, decibels relative to full scale. |
+| `fn centres(octave: bool) -> Vec<f64>` | Gives the centres of the bands: exact base-2, 1 kilohertz × 2^(n/3), n = −17 … 13 (19.7 hertz … 20.2 kilohertz), or octaves 1 kilohertz × 2^n, n = −5 … 4 … |
+| `fn a_weight(frequency: f64) -> f64` | The A weighting at `frequency`, decibels (IEC 61672-1). |
+| `fn c_weight(frequency: f64) -> f64` | The C weighting at `frequency`, decibels (IEC 61672-1). |
+| `fn band_pass(low_edge: f64, high_edge: f64, sample_rate: f64) -> [Coef; 3]` | Gives the three sections of a 6-pole Butterworth band pass from `low_edge` to `high_edge` hertz at `sample_rate`: the analogue low pass prototype's poles moved … |
+| `struct CM14` | The CM-14 Real-time Analyser: RUN, `OCT`, `AVG` (FAST / SLOW / `INF`), WEIGHT (Z / A / C), PEAK, TOP, RESET. |
+| `fn new() -> CM14` (`CM14`) | Running, third octaves, SLOW, Z, PEAK on, TOP 0 decibels relative to full scale. |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`CM14`) | Analyses `channels` (planar); the audio is not changed. |
+| `fn levels(&self) -> &[f64]` (`CM14`) | The level of each band now, decibels (weighted, the average picked). |
+| `fn settings(&self) -> Value` (`CM14`) | The controls as JSON (JavaScript Object Notation); the keys are the insert's wire names. |
+| `fn set(&mut self, controls: &Map<String, Value>) -> Result<(), String>` (`CM14`) | Changes the controls named in `controls`, each checked; nothing changes when one is wrong. |
+| `fn meters(&self) -> Value` (`CM14`) | The meters: RUN lamp, the band levels (decibels, 0.1) and peaks, the overall level (the bands' power summed), the band centres (hertz) and which fit under … |
 
 Insert id: `CM-14`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `bands`, `peaks`, `overall_db`, `n`, `inf_s`.
 
@@ -200,18 +200,18 @@ wbs-rta = { git = "https://github.com/WardBeckSystems/CM-14-RTA.WBSps.ca" }
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 
 ```rust
-//! Reads a 1 kHz tone at −20 dBFS with the CM-14, in third octaves. Run: cargo run --example use_it
+//! Reads a 1 kilohertz tone at −20 decibels relative to full scale with the CM-14, in third octaves. Run: cargo run --example use_it
 use serde_json::json;
 use wbs_rta::{centres, CM14};
 
 fn main() {
     let mut rta = CM14::new();
     rta.set(json!({"avg": 0}).as_object().unwrap()).unwrap(); // 0 = FAST
-    let mut tone: Vec<f32> = (0..48_000).map(|i| 0.1 * (i as f32 * 1000.0 * std::f32::consts::TAU / 48_000.0).sin()).collect();
+    let mut tone: Vec<f32> = (0..48_000).map(|sample_index| 0.1 * (sample_index as f32 * 1000.0 * std::f32::consts::TAU / 48_000.0).sin()).collect();
     rta.process(48_000, &mut [&mut tone[..]]); // one slice for each channel; the audio is not changed
-    let (band, db) = rta.levels().iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap();
-    println!("loudest band: {:.0} Hz, {db:.1} dBFS", centres(false)[band]);
-    assert!((db + 20.0).abs() < 0.3);
+    let (band, decibels) = rta.levels().iter().enumerate().max_by(|first, second| first.1.total_cmp(second.1)).unwrap();
+    println!("loudest band: {:.0} Hz, {decibels:.1} dBFS", centres(false)[band]);
+    assert!((decibels + 20.0).abs() < 0.3);
 }
 ```
 
@@ -249,6 +249,20 @@ The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
 node tools/module-test.mjs RTA.WBSps.ca
 ```
 <!-- /made:test -->
+
+## MIDI 2.0
+
+MIDI (Musical Instrument Digital Interface) 2.0: see [midi/README.md](midi/README.md) and
+[midi/profile.json](midi/profile.json). The profile is a draft. It lists the parameters of the full `racks` plugin,
+not only those of the CM-14 (the paths that start with `racks/cm-14/`).
+
+## Install and deploy
+
+1. The CM-14 has no program of its own. The Ward-Beck Audio Tap runs its DSP (Digital Signal Processing), and the
+   XTM (Ward-Beck XTM console) draws its face.
+2. Build the Tap with `cargo build --release`.
+3. Install the Tap on Linux with `bash linux/install.sh`, on macOS with `bash macos/install.sh`.
+4. Build the XTM face with `npm install` and then `npm run build`.
 
 ## How it works
 

@@ -5,16 +5,16 @@
 DSP (`rust/`, its own workspace; in the Audio Tap it is `modules/RTA.WBSps.ca`): `cargo test` in `rust/`, or
 `cargo test -p wbs-rta` from a workspace that patches it in. Known answers, at 48 kHz in 256-frame blocks:
 
-- **pink_noise_reads_flat_within_1_db_after_10_s_slow** (the done-when of XTM.WBSps.ca#136): twenty random pink
+- **pink_noise_reads_flat_within_1_decibel_after_10_seconds_slow** (the done-when of XTM.WBSps.ca#136): twenty random pink
   noises, each read after 10 s of SLOW, the 31 bands against their mean: within ±1 dB on at least 18 of the 20 (18 do),
   within ±1.25 dB on all. The misses are statistics, not the filters: the 20 … 31.5 Hz bands are 4.6 … 7.3 Hz wide, so
   10 s of noise leaves them a standard deviation of 0.5 … 0.65 dB.
-- **periodic_pink_reads_flat_within_a_tenth_db**: a periodic pink noise (every 0.1 Hz line at 1/√f) averaged over its
+- **periodic_pink_reads_flat_within_one_tenth_decibel**: a periodic pink noise (every 0.1 Hz line at 1/√f) averaged over its
   10 s period reads flat within ±0.001 dB, third octaves and octaves (allowed ±0.1).
-- **a_sine_reads_its_level_in_its_band**: −20 dBFS at 1 kHz reads −20 ± 0.3 dB; the next bands 17 dB down or more.
-- **weightings_are_iec_61672**: A and C at 100 Hz, 1 kHz, 10 kHz; a 125 Hz tone with A reads its weighted level.
+- **sine_reads_its_level_in_its_band**: −20 dBFS at 1 kHz reads −20 ± 0.3 dB; the next bands 17 dB down or more.
+- **weightings_match_the_standard**: A and C at 100 Hz, 1 kHz, 10 kHz; a 125 Hz tone with A reads its weighted level.
 - **fast_and_slow_have_their_time_constants**: a tone switched on reads −2.0 dB after 125 ms (FAST) and 1 s (SLOW).
-- **inf_holds_five_minutes_at_most_and_reset_clears**, **run_freezes_settings_are_checked_and_bands_fit_nyquist**.
+- **infinite_average_holds_five_minutes_at_most_and_reset_clears**, **run_freezes_settings_are_checked_and_bands_fit_nyquist**.
 
 The insert wrapper and its golden file (`tests/golden/CM-14.json`): `cargo test -p wbs-inserts` in
 Ward-Beck-Plugin-Core.
@@ -38,3 +38,5 @@ Start the Audio Tap and open the XTM, ANALYZERS ▸ SCANALYZERS, bucket 3.
 4. OCT: ten wide bars.
 5. A tone: one bar, its level on the overall screen.
 6. RUN off: the bars freeze.
+
+Last test by hand: none recorded.
