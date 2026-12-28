@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "devices": [
+    {
+      "device": "CM-14",
+      "title": "Real-time Analyser",
+      "plugin": "racks",
+      "source": [
+        "rust/src/lib.rs"
+      ],
+      "blocks": [
+        {
+          "id": "input",
+          "label": "INPUT",
+          "role": "input",
+          "does": "Planar audio of the flow, processed in place"
+        },
+        {
+          "id": "chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "does": "Insert off in the chain: the whole insert is bypassed, pre and post stage included",
+          "parameters": [
+            "racks/cm-14/on"
+          ]
+        },
+        {
+          "id": "pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "does": "Host pre stage (Ward-Beck-Plugin-Core): -20 to +40 dB",
+          "parameters": [
+            "racks/cm-14/pre_gain_db"
+          ]
+        },
+        {
+          "id": "drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "does": "Soft clip tanh(k x) / tanh(k), k = drive % / 10; none at 0 %",
+          "parameters": [
+            "racks/cm-14/pre_drive"
+          ]
+        },
+        {
+          "id": "through",
+          "label": "THRU",
+          "role": "processor",
+          "does": "The audio is not changed by the analyser"
+        },
+        {
+          "id": "run",
+          "label": "RUN",
+          "role": "switch",
+          "does": "Out: the readings freeze; the audio always passes",
+          "parameters": [
+            "racks/cm-14/insert"
+          ]
+        },
+        {
+          "id": "bands",
+          "label": "BAND FILTERS",
+          "role": "filter",
+          "does": "6 pole Butterworth band passes: 31 third octaves (20 Hz to 20 kHz) or 10 octaves, up to 8 channels",
+          "parameters": [
+            "racks/cm-14/octave"
+          ]
+        },
+        {
+          "id": "power",
+          "label": "BAND POWER",
+          "role": "detector",
+          "does": "Squares averaged over channels in 10 ms blocks, calibrated to the analogue band's pink noise gain"
+        },
+        {
+          "id": "average",
+          "label": "AVERAGING",
+          "role": "processor",
+          "does": "FAST 125 ms, SLOW 1 s or longer (100 / bandwidth), INF mean of up to 5 minutes",
+          "parameters": [
+            "racks/cm-14/avg"
+          ]
+        },
+        {
+          "id": "reset",
+          "label": "RESET",
+          "role": "control",
+          "does": "Clears INF and the peaks",
+          "parameters": [
+            "racks/cm-14/reset"
+          ]
+        },
+        {
+          "id": "weighting",
+          "label": "WEIGHTING",
+          "role": "processor",
+          "does": "Z, A or C (IEC 61672) added at each band centre; 0 dBFS = full scale sine",
+          "parameters": [
+            "racks/cm-14/weight"
+          ]
+        },
+        {
+          "id": "peak",
+          "label": "PEAK HOLD",
+          "role": "detector",
+          "does": "Highest level of each band, let go after 5 minutes or RESET",
+          "parameters": [
+            "racks/cm-14/peak"
+          ]
+        },
+        {
+          "id": "meter",
+          "label": "BAND BARS",
+          "role": "meter",
+          "does": "Band levels, peaks, overall level; TOP -60 to 0 dBFS sets the screen's scale",
+          "parameters": [
+            "racks/cm-14/top_db"
+          ]
+        },
+        {
+          "id": "drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "does": "The same soft clip after the module",
+          "parameters": [
+            "racks/cm-14/out_drive"
+          ]
+        },
+        {
+          "id": "trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "does": "Host post stage: -20 to +20 dB",
+          "parameters": [
+            "racks/cm-14/out_db"
+          ]
+        },
+        {
+          "id": "output",
+          "label": "OUTPUT",
+          "role": "output",
+          "does": "The flow after the insert"
+        }
+      ],
+      "connections": [
+        [
+          "input",
+          "chain_on"
+        ],
+        [
+          "chain_on",
+          "pre_gain"
+        ],
+        [
+          "pre_gain",
+          "drive_in"
+        ],
+        [
+          "run",
+          "bands"
+        ],
+        [
+          "bands",
+          "power"
+        ],
+        [
+          "power",
+          "average"
+        ],
+        [
+          "average",
+          "weighting"
+        ],
+        [
+          "weighting",
+          "meter"
+        ],
+        [
+          "weighting",
+          "peak"
+        ],
+        [
+          "peak",
+          "meter"
+        ],
+        [
+          "reset",
+          "average",
+          "control"
+        ],
+        [
+          "reset",
+          "peak",
+          "control"
+        ],
+        [
+          "drive_out",
+          "trim_out"
+        ],
+        [
+          "trim_out",
+          "output"
+        ],
+        [
+          "chain_on",
+          "output"
+        ],
+        [
+          "drive_in",
+          "through"
+        ],
+        [
+          "through",
+          "drive_out"
+        ],
+        [
+          "through",
+          "run"
+        ]
+      ]
+    }
+  ]
+}

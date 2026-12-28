@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -108,6 +109,220 @@
           "max": 2.0,
           "step": 1.0,
           "unit": ""
+        }
+      ],
+      "blocks": [
+        {
+          "name": "CM-14/input",
+          "label": "INPUT",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "CM-14/chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "parameters": [
+            "racks/cm-14/on"
+          ]
+        },
+        {
+          "name": "CM-14/pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "parameters": [
+            "racks/cm-14/pre_gain_db"
+          ]
+        },
+        {
+          "name": "CM-14/drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "parameters": [
+            "racks/cm-14/pre_drive"
+          ]
+        },
+        {
+          "name": "CM-14/through",
+          "label": "THRU",
+          "role": "processor",
+          "parameters": []
+        },
+        {
+          "name": "CM-14/run",
+          "label": "RUN",
+          "role": "switch",
+          "parameters": [
+            "racks/cm-14/insert"
+          ]
+        },
+        {
+          "name": "CM-14/bands",
+          "label": "BAND FILTERS",
+          "role": "filter",
+          "parameters": [
+            "racks/cm-14/octave"
+          ]
+        },
+        {
+          "name": "CM-14/power",
+          "label": "BAND POWER",
+          "role": "detector",
+          "parameters": []
+        },
+        {
+          "name": "CM-14/average",
+          "label": "AVERAGING",
+          "role": "processor",
+          "parameters": [
+            "racks/cm-14/avg"
+          ]
+        },
+        {
+          "name": "CM-14/reset",
+          "label": "RESET",
+          "role": "control",
+          "parameters": [
+            "racks/cm-14/reset"
+          ]
+        },
+        {
+          "name": "CM-14/weighting",
+          "label": "WEIGHTING",
+          "role": "processor",
+          "parameters": [
+            "racks/cm-14/weight"
+          ]
+        },
+        {
+          "name": "CM-14/peak",
+          "label": "PEAK HOLD",
+          "role": "detector",
+          "parameters": [
+            "racks/cm-14/peak"
+          ]
+        },
+        {
+          "name": "CM-14/meter",
+          "label": "BAND BARS",
+          "role": "meter",
+          "parameters": [
+            "racks/cm-14/top_db"
+          ]
+        },
+        {
+          "name": "CM-14/drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "parameters": [
+            "racks/cm-14/out_drive"
+          ]
+        },
+        {
+          "name": "CM-14/trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/cm-14/out_db"
+          ]
+        },
+        {
+          "name": "CM-14/output",
+          "label": "OUTPUT",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "CM-14/input",
+          "destination": "CM-14/chain_on",
+          "control": false
+        },
+        {
+          "source": "CM-14/chain_on",
+          "destination": "CM-14/pre_gain",
+          "control": false
+        },
+        {
+          "source": "CM-14/pre_gain",
+          "destination": "CM-14/drive_in",
+          "control": false
+        },
+        {
+          "source": "CM-14/run",
+          "destination": "CM-14/bands",
+          "control": false
+        },
+        {
+          "source": "CM-14/bands",
+          "destination": "CM-14/power",
+          "control": false
+        },
+        {
+          "source": "CM-14/power",
+          "destination": "CM-14/average",
+          "control": false
+        },
+        {
+          "source": "CM-14/average",
+          "destination": "CM-14/weighting",
+          "control": false
+        },
+        {
+          "source": "CM-14/weighting",
+          "destination": "CM-14/meter",
+          "control": false
+        },
+        {
+          "source": "CM-14/weighting",
+          "destination": "CM-14/peak",
+          "control": false
+        },
+        {
+          "source": "CM-14/peak",
+          "destination": "CM-14/meter",
+          "control": false
+        },
+        {
+          "source": "CM-14/reset",
+          "destination": "CM-14/average",
+          "control": true
+        },
+        {
+          "source": "CM-14/reset",
+          "destination": "CM-14/peak",
+          "control": true
+        },
+        {
+          "source": "CM-14/drive_out",
+          "destination": "CM-14/trim_out",
+          "control": false
+        },
+        {
+          "source": "CM-14/trim_out",
+          "destination": "CM-14/output",
+          "control": false
+        },
+        {
+          "source": "CM-14/chain_on",
+          "destination": "CM-14/output",
+          "control": false
+        },
+        {
+          "source": "CM-14/drive_in",
+          "destination": "CM-14/through",
+          "control": false
+        },
+        {
+          "source": "CM-14/through",
+          "destination": "CM-14/drive_out",
+          "control": false
+        },
+        {
+          "source": "CM-14/through",
+          "destination": "CM-14/run",
+          "control": false
         }
       ]
     }

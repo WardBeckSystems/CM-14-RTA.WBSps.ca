@@ -1,5 +1,52 @@
 # CM-14 Real-time Analyser
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### CM-14 Real-time Analyser
+
+```mermaid
+flowchart LR
+    CM_14__input(["INPUT"])
+    CM_14__chain_on{{"CHAIN ON"}}
+    CM_14__pre_gain[/"PRE GAIN"\]
+    CM_14__drive_in["DRIVE IN"]
+    CM_14__through["THRU"]
+    CM_14__run{{"RUN"}}
+    CM_14__bands["BAND FILTERS"]
+    CM_14__power>"BAND POWER"]
+    CM_14__average["AVERAGING"]
+    CM_14__reset[["RESET"]]
+    CM_14__weighting["WEIGHTING"]
+    CM_14__peak>"PEAK HOLD"]
+    CM_14__meter>"BAND BARS"]
+    CM_14__drive_out["DRIVE OUT"]
+    CM_14__trim_out[/"OUTPUT TRIM"\]
+    CM_14__output(["OUTPUT"])
+    CM_14__input --> CM_14__chain_on
+    CM_14__chain_on --> CM_14__pre_gain
+    CM_14__pre_gain --> CM_14__drive_in
+    CM_14__run --> CM_14__bands
+    CM_14__bands --> CM_14__power
+    CM_14__power --> CM_14__average
+    CM_14__average --> CM_14__weighting
+    CM_14__weighting --> CM_14__meter
+    CM_14__weighting --> CM_14__peak
+    CM_14__peak --> CM_14__meter
+    CM_14__reset -.-> CM_14__average
+    CM_14__reset -.-> CM_14__peak
+    CM_14__drive_out --> CM_14__trim_out
+    CM_14__trim_out --> CM_14__output
+    CM_14__chain_on --> CM_14__output
+    CM_14__drive_in --> CM_14__through
+    CM_14__through --> CM_14__drive_out
+    CM_14__through --> CM_14__run
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
