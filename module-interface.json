@@ -1,7 +1,7 @@
 {
   "format": 1,
   "interfaceVersion": 1,
-  "path": "RTA.WBSps.ca",
+  "path": "SUB MODULE - RTA.WBSps.ca",
   "shell": {
     "repository": "https://github.com/WardBeckSystems/XTM.WBSps.ca.git",
     "commit": "a9f051b65b3c317d087279e534c4ec13c90a34f0"
