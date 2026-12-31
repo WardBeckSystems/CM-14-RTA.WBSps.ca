@@ -29,7 +29,7 @@
 use serde_json::{json, Map, Value};
 use std::collections::VecDeque;
 use std::f64::consts::PI;
-use wbs_filter_design::biquad::{Cascade, Coef};
+use wbs_filter_design::biquad::{Cascade, Coefficients};
 
 /// The most channels analysed. Why: 31 bands × 3 sections per channel; 8 covers 7.1, and more would cost the Tap.
 pub const MAXIMUM_CHANNELS: usize = 8;
@@ -84,14 +84,14 @@ pub fn c_weight(frequency: f64) -> f64 {
 /// the analogue low pass prototype's poles moved to the band (s → (s² + ω0²) / (B s)), each pole pair a section
 /// B s / (s² + a1 s + a0), the edges pre-warped so they land where they should. Why: the classic RTA (real-time
 /// analyser) filter; unity at the centre.
-pub fn band_pass(low_edge: f64, high_edge: f64, sample_rate: f64) -> [Coef; 3] {
+pub fn band_pass(low_edge: f64, high_edge: f64, sample_rate: f64) -> [Coefficients; 3] {
     let bilinear_constant = 2.0 * sample_rate;
     let (low_warped, high_warped) = (
         bilinear_constant * (PI * low_edge / sample_rate).tan(),
         bilinear_constant * (PI * high_edge / sample_rate).tan(),
     );
     let (centre_squared, bandwidth) = (low_warped * high_warped, high_warped - low_warped);
-    let mut sections = [Coef::UNITY; 3];
+    let mut sections = [Coefficients::UNITY; 3];
     // the low pass prototype's poles: −1 and −0.5 ± j0.866; each gives two band pass poles, roots of s² − p B s + ω0²
     let prototype_poles = [(-1.0f64, 0.0f64), (-0.5, 3f64.sqrt() / 2.0)];
     let mut section_index = 0;
@@ -119,7 +119,7 @@ pub fn band_pass(low_edge: f64, high_edge: f64, sample_rate: f64) -> [Coef; 3] {
             let (linear_term, constant_term) =
                 (-2.0 * band_pole_real, band_pole_real * band_pole_real + band_pole_imaginary * band_pole_imaginary);
             // bilinear: B K (1 − z⁻²) / ((K² + a1 K + a0) + (2 a0 − 2 K²) z⁻¹ + (K² − a1 K + a0) z⁻²)
-            sections[section_index] = Coef::new(
+            sections[section_index] = Coefficients::new(
                 bandwidth * bilinear_constant,
                 0.0,
                 -bandwidth * bilinear_constant,
@@ -136,7 +136,7 @@ pub fn band_pass(low_edge: f64, high_edge: f64, sample_rate: f64) -> [Coef; 3] {
 /// Gives how much more power a pink noise puts through `sections` than through the ideal band `low_edge` …
 /// `high_edge`: ∫|H|²/f df over ∫ 1/f df. Why: the calibration of each band (the top bands come out narrower after the
 /// bilinear transform).
-fn pink_gain(sections: &[Coef], low_edge: f64, high_edge: f64, sample_rate: f64) -> f64 {
+fn pink_gain(sections: &[Coefficients], low_edge: f64, high_edge: f64, sample_rate: f64) -> f64 {
     let (lowest_frequency, highest_frequency) = ((low_edge / 16.0).max(1.0), (high_edge * 16.0).min(sample_rate / 2.0 * 0.9999));
     let steps = 4000;
     let (logarithm_lowest, logarithm_highest) = (lowest_frequency.ln(), highest_frequency.ln());

@@ -165,8 +165,8 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "wbs-filter-design"
-version = "26.12.22"
-source = "git+https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core#e688e326e447a4ad01d6164368e04df1819da3da"
+version = "26.12.30"
+source = "git+https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core#330cb6cf2c44ee3fa30242064b1250e376b25be6"
 
 [[package]]
 name = "wbs-rta"
