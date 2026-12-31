@@ -158,13 +158,7 @@ Hold the model number CM-14 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#scanalyzers-3](https://xtm.wbsps.ca/#scanalyzers-3). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw.
-2. PICK the source at RECEIVER.
-3. PUSH the screw again to close it.
-4. PUSH FAST, SLOW or INF for the average.
-5. PUSH OCT for ten wide bands.
-6. TURN TOP until the bars fit.
-7. WATCH the bars. The red marks are peaks.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 ## Controls
