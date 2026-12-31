@@ -1,0 +1,142 @@
+{
+  "modules": [
+    {
+      "model": "CM-14",
+      "name": "Real-time Analyser",
+      "purpose": "The CM-14 shows the level of a flow in 31 bands. Use it to ring out a loudspeaker system, to check an earpiece feed or to compare two feeds.",
+      "works": "The Audio Tap runs the CM-14 as an insert on one flow of 1 to 64 channels. The sound goes through without a change, into a new flow with .Analyzed at the end of its name. The bars show the level of each band on a scale 60 dB high, below the level that TOP sets. The red marks keep the peaks. It works also when no page looks at it.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "where": "In the drawer under the bottom screw",
+          "does": "Selects the flow that the module analyses."
+        },
+        {
+          "name": "Level screen",
+          "does": "Shows the sum of all bands in dBFS, with the letter of the weighting.",
+          "match": [
+            "[data-ir-screen=\"overall\"]",
+            ".rta-dm"
+          ]
+        },
+        {
+          "name": "Bars",
+          "does": "Show the level of each band, from 20 Hz at the left to 20 kHz at the right. The red marks are the held peaks.",
+          "match": [
+            ".rta-glass"
+          ]
+        },
+        {
+          "name": "OCT",
+          "does": "Lit: ten wide bands of one octave. Out: 31 bands of a third of an octave. It starts out.",
+          "match": [
+            "octave"
+          ]
+        },
+        {
+          "name": "FAST, SLOW and INF",
+          "does": "Select the average. FAST is 125 ms. SLOW is 1 s, and longer for the low bands. INF is the mean since RESET, five minutes at most. It starts at SLOW.",
+          "match": [
+            "avg"
+          ]
+        },
+        {
+          "name": "Z, A and C",
+          "does": "Select the weighting. Z leaves all bands as they are. A and C follow the ear at low and at high levels. It starts at Z.",
+          "match": [
+            "weight"
+          ]
+        },
+        {
+          "name": "PEAK",
+          "does": "Lit: the red marks show the peak of each band, for five minutes at most. It starts lit.",
+          "match": [
+            "peak"
+          ]
+        },
+        {
+          "name": "RESET",
+          "does": "Starts INF and the peaks again.",
+          "match": [
+            "reset"
+          ]
+        },
+        {
+          "name": "TOP",
+          "does": "Sets the level at the top of the scale, from −60 to 0 dBFS. It starts at 0 dBFS.",
+          "match": [
+            "top_db"
+          ]
+        },
+        {
+          "name": "RUN lamp",
+          "does": "Lights while the module analyses.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "RUN",
+          "does": "Lit: the module analyses. Out: the bars stay as they are. The sound always goes through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "find the frequencies that ring in a room",
+          "steps": [
+            "Push the bottom screw, pick the measurement microphone at RECEIVER, then push the screw again.",
+            "Push RUN until it lights.",
+            "Push FAST and make sure that PEAK is lit.",
+            "Push RESET.",
+            "Turn the loudspeakers up slowly until one tone starts to ring.",
+            "Read the band with the highest red mark, then turn the loudspeakers down."
+          ],
+          "result": "You know which band to cut in the equalizer of the loudspeakers."
+        },
+        {
+          "title": "compare two feeds",
+          "steps": [
+            "Set the first of the two CM-14 modules to one feed at RECEIVER.",
+            "Set the second module to the other feed.",
+            "Push INF and RESET on both modules.",
+            "Play the programme for a minute and compare the bars."
+          ],
+          "result": "A band that is higher in one module shows the difference between the feeds."
+        },
+        {
+          "title": "read a quiet signal",
+          "steps": [
+            "Turn TOP down until the bars fill the screen.",
+            "Push SLOW for steady bars."
+          ],
+          "result": "The scale shows the 60 dB below the level of TOP."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The bars do not move.",
+          "cause": "RUN is out, or no flow is selected.",
+          "remedy": "Push RUN until it lights, and pick a flow at RECEIVER."
+        },
+        {
+          "sign": "All bars are at the top.",
+          "cause": "TOP is too low for this level.",
+          "remedy": "Turn TOP up to 0 dBFS."
+        },
+        {
+          "sign": "The bars react slowly after a change.",
+          "cause": "INF still counts the old sound.",
+          "remedy": "Push RESET, or select SLOW or FAST."
+        },
+        {
+          "sign": "The face is dark.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    }
+  ]
+}

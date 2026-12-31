@@ -65,6 +65,74 @@ From the DSP Modules Audit of 2026-12-13 (2026|59), item 2.13
 ([XTM.WBSps.ca#136](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/136)); it stands in the XTM's SCANALYZERS
 view, bucket 3 (ANALYZERS ▸ SCANALYZERS), beside the CM-15 Transfer Function Analyser.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### CM-14 Real-time Analyser
+
+#### What it is for
+
+The CM-14 shows the level of a flow in 31 bands. Use it to ring out a loudspeaker system, to check an earpiece feed or to compare two feeds.
+
+#### How it works
+
+The Audio Tap runs the CM-14 as an insert on one flow of 1 to 64 channels. The sound goes through without a change, into a new flow with .Analyzed at the end of its name. The bars show the level of each band on a scale 60 dB high, below the level that TOP sets. The red marks keep the peaks. It works also when no page looks at it.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module analyses. |
+| 2 | **Level screen** | Shows the sum of all bands in dBFS, with the letter of the weighting. |
+| 3 | **Bars** | Show the level of each band, from 20 Hz at the left to 20 kHz at the right. The red marks are the held peaks. |
+| 4 | **OCT** | Lit: ten wide bands of one octave. Out: 31 bands of a third of an octave. It starts out. |
+| 5 | **FAST, SLOW and INF** | Select the average. FAST is 125 ms. SLOW is 1 s, and longer for the low bands. INF is the mean since RESET, five minutes at most. It starts at SLOW. |
+| 6 | **Z, A and C** | Select the weighting. Z leaves all bands as they are. A and C follow the ear at low and at high levels. It starts at Z. |
+| 7 | **PEAK** | Lit: the red marks show the peak of each band, for five minutes at most. It starts lit. |
+| 8 | **RESET** | Starts INF and the peaks again. |
+| 9 | **TOP** | Sets the level at the top of the scale, from −60 to 0 dBFS. It starts at 0 dBFS. |
+| 10 | **RUN lamp** | Lights while the module analyses. |
+| 11 | **RUN** | Lit: the module analyses. Out: the bars stay as they are. The sound always goes through. |
+
+#### How to find the frequencies that ring in a room
+
+1. Push the bottom screw, pick the measurement microphone at RECEIVER, then push the screw again.
+2. Push RUN until it lights.
+3. Push FAST and make sure that PEAK is lit.
+4. Push RESET.
+5. Turn the loudspeakers up slowly until one tone starts to ring.
+6. Read the band with the highest red mark, then turn the loudspeakers down.
+
+**Result:** You know which band to cut in the equalizer of the loudspeakers.
+
+#### How to compare two feeds
+
+1. Set the first of the two CM-14 modules to one feed at RECEIVER.
+2. Set the second module to the other feed.
+3. Push INF and RESET on both modules.
+4. Play the programme for a minute and compare the bars.
+
+**Result:** A band that is higher in one module shows the difference between the feeds.
+
+#### How to read a quiet signal
+
+1. Turn TOP down until the bars fill the screen.
+2. Push SLOW for steady bars.
+
+**Result:** The scale shows the 60 dB below the level of TOP.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The bars do not move. | RUN is out, or no flow is selected. | Push RUN until it lights, and pick a flow at RECEIVER. |
+| All bars are at the top. | TOP is too low for this level. | Turn TOP up to 0 dBFS. |
+| The bars react slowly after a change. | INF still counts the old sound. | Push RESET, or select SLOW or FAST. |
+| The face is dark. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
